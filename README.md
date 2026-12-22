@@ -12,8 +12,7 @@ Spring Boot REST API za oglase nekretnina sa JWT autentifikacijom.
 - **Validacija i obrada grešaka**: `@Valid` na DTO-ima i `GlobalExceptionHandler` sa sopstvenim izuzecima.
 - **Unit testovi**: testovi za kontroler (`RealEstateControllerTest`) i servis (`RealEstateServicesTest`), uključujući parametrizovane testove (`@ValueSource`).
 - **Konfiguracija i tajne**: izdvajanje lozinki i JWT secret-a iz repoa (`application-local.properties`, promenljive okruženja).
-- **Dokumentacija API-ja**: Swagger/OpenAPI preko springdoc-a.
-- **Rad sa gitom**: inicijalizacija repoa, `.gitignore`, push na GitHub.
+- **Swagger/OpenAPI**: korišćen za ručno testiranje endpointa (springdoc). API dokumentacija nije pisana.
 
 ## Tehnologije
 - Spring Boot 4.1.1, Java 27, Maven (`mvnw`)
