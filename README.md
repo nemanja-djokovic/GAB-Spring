@@ -29,11 +29,3 @@ Spring Boot REST API za oglase nekretnina sa JWT autentifikacijom. Projekat za u
 2. Kopiraj `src/main/resources/application-local.properties.example` u `application-local.properties` i popuni korisnika, lozinku i JWT secret (fajl je u `.gitignore`). Alternativa: promenljive okruženja `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`.
 3. Pokreni: `./mvnw spring-boot:run`
 4. Testiranje: `POST /auth/register`, pa `POST /auth/login`, token u `Authorization` header. Primer zahteva je u `body.json`.
-
-## Poznate napomene
-- `GET /realestate/{id}` zahteva token, jer je u `SecurityConfig` javna samo putanja `/realestate`.
-- Neki servisi bacaju opšti `RuntimeException` umesto `NotFoundExceptions`.
-- Update uvek resetuje `status`, `isActive` i `registered`.
-- `jwt.expiration=360000` (ms) je 6 minuta.
-- `Task`, `TaskNotFoundException` i `UserRepository` u korenu paketa su ostaci ranijeg učenja.
-
