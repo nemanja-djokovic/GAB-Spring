@@ -1,0 +1,4 @@
+spring.datasource.username=CHANGE_ME
+spring.datasource.password=CHANGE_ME
+jwt.secret=CHANGE_ME_long_random_string_at_least_32_chars
+
