@@ -1,6 +1,19 @@
 # ucenje
 
-Spring Boot REST API za oglase nekretnina sa JWT autentifikacijom. Projekat za učenje.
+Spring Boot REST API za oglase nekretnina sa JWT autentifikacijom.
+
+**Ovo je projekat na kojem sam učio Spring.** Nije produkcioni kod: neke stvari su namerno ostavljene jednostavne, a poznata ograničenja su navedena pri dnu.
+
+## Šta sam kroz projekat naučio
+- **Slojevita (layered) arhitektura**: `controller` → `service` → `repository` → `model`. Kontroler samo prima zahtev i vraća odgovor, poslovna logika je u servisu, a pristup bazi u repozitorijumu.
+- **DTO i mapiranje**: zasebni objekti za ulaz i izlaz (`DTO/`, `mapper/`), da entiteti ne idu direktno ka klijentu.
+- **JWT autentifikacija**: login vraća potpisan token, a `JwtAuthFilter` ga na svakom zahtevu proverava i postavlja korisnika u `SecurityContext`. Lozinke se čuvaju kao BCrypt heš. Sesija je stateless.
+- **Spring Security**: `SecurityFilterChain`, javne i zaštićene rute, `@PreAuthorize` i `@EnableMethodSecurity`.
+- **Validacija i obrada grešaka**: `@Valid` na DTO-ima i `GlobalExceptionHandler` sa sopstvenim izuzecima.
+- **Unit testovi**: testovi za kontroler (`RealEstateControllerTest`) i servis (`RealEstateServicesTest`), uključujući parametrizovane testove (`@ValueSource`).
+- **Konfiguracija i tajne**: izdvajanje lozinki i JWT secret-a iz repoa (`application-local.properties`, promenljive okruženja).
+- **Dokumentacija API-ja**: Swagger/OpenAPI preko springdoc-a.
+- **Rad sa gitom**: inicijalizacija repoa, `.gitignore`, push na GitHub.
 
 ## Tehnologije
 - Spring Boot 4.1.1, Java 27, Maven (`mvnw`)
@@ -29,3 +42,4 @@ Spring Boot REST API za oglase nekretnina sa JWT autentifikacijom. Projekat za u
 2. Kopiraj `src/main/resources/application-local.properties.example` u `application-local.properties` i popuni korisnika, lozinku i JWT secret (fajl je u `.gitignore`). Alternativa: promenljive okruženja `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`.
 3. Pokreni: `./mvnw spring-boot:run`
 4. Testiranje: `POST /auth/register`, pa `POST /auth/login`, token u `Authorization` header. Primer zahteva je u `body.json`.
+5. Unit testovi: `./mvnw test`
